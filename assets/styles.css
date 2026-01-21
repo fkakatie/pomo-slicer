@@ -1,0 +1,209 @@
+:root {
+  --tomato: #ff6347;
+  --tomato-dark: #e5533d;
+  --bg: #1a1a1a;
+  --surface: #252525;
+  --text: #ddd;
+  --text-muted: #888;
+  --border: #3a3a3a;
+  --font: "SF Mono", "Consolas", "Monaco", monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+header {
+  border-bottom: 1px solid var(--border);
+  padding: 1rem;
+}
+
+h1 {
+  color: var(--tomato);
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background-color: var(--border);
+  min-height: 0;
+}
+
+@media (width >= 600px) {
+  .panel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.input-col,
+.output-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 1rem;
+  background-color: var(--bg);
+}
+
+textarea {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  border: 1px solid var(--border);
+  padding: 0.75rem;
+  background-color: var(--surface);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 0.875rem;
+  resize: none;
+}
+
+textarea::placeholder {
+  color: var(--text-muted);
+}
+
+textarea:focus {
+  outline: none;
+  border-color: var(--tomato);
+}
+
+button {
+  margin-top: 0.75rem;
+  border: none;
+  padding: 0.625rem 1rem;
+  background-color: var(--tomato);
+  color: var(--bg);
+  font-family: var(--font);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+button:hover,
+button:focus-visible {
+  outline: 1px solid var(--tomato-dark);
+  background-color: var(--tomato-dark);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+.output-col {
+  flex-direction: row;
+  gap: 1rem;
+}
+
+@media (width >= 600px) {
+  .output-col {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}
+
+#summary {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+
+#summary:not(:empty) {
+  padding-right: 1rem;
+  border-right: 1px solid var(--border);
+}
+
+@media (width >= 600px) {
+  #summary {
+    align-items: center;
+  }
+
+  #summary:not(:empty) {
+    min-height: 5rem;
+    padding-right: 0;
+    padding-bottom: 0.5rem;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+.summary-minutes {
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.summary-pomos {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.summary-detail {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+#output {
+  flex: 1;
+  min-height: 0;
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+  overflow-y: auto;
+  text-align: right;
+  white-space: pre-wrap;
+}
+
+#output:empty::before {
+  content: "Pomos will appear here";
+  color: var(--text-muted);
+}
+
+#output::-webkit-scrollbar {
+  width: 6px;
+}
+
+#output::-webkit-scrollbar-track {
+  background: var(--surface);
+}
+
+#output::-webkit-scrollbar-thumb {
+  background: var(--border);
+}
+
+#output::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
